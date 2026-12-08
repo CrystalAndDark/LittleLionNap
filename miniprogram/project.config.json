@@ -1,0 +1,11 @@
+{
+  "appid": "wxe8394f6f336c3c45",
+  "projectname": "littlelion-miniprogram",
+  "miniprogramRoot": "./",
+  "compileType": "miniprogram",
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true
+  }
+}

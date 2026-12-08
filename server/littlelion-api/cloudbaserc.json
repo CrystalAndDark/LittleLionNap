@@ -1,0 +1,6 @@
+{
+  "envId": "oral-bobcat-d3g0je43i4e350ca8",
+  "cloudrun": {
+    "name": "littlelion-api"
+  }
+}

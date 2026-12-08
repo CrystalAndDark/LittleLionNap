@@ -1,0 +1,4 @@
+{
+  "desc": "Sitemap configuration for LittleLionNap mini program",
+  "rules": [{ "action": "allow", "page": "*" }]
+}

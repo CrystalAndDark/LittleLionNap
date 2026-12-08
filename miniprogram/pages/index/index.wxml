@@ -1,0 +1,10 @@
+<view class="page">
+  <view class="title">欢迎使用 LittleLionNap</view>
+  <view class="subtitle">Go 后端运行在 CloudBase 云托管</view>
+
+  <view class="card">
+    <view class="card-title">后端 API 状态</view>
+    <view class="card-value">{{apiStatus}}</view>
+    <view class="card-value">{{apiMessage}}</view>
+  </view>
+</view>
