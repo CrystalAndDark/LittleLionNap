@@ -1,0 +1,19 @@
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 8rpx;
+}
+
+.picker {
+  color: #0f172a;
+}
+
+.textarea {
+  height: 160rpx;
+  line-height: 1.6;
+}
+
+.switch {
+  margin-top: 28rpx;
+}

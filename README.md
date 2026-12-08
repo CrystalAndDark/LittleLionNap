@@ -6,7 +6,7 @@
 
 - CloudBase 环境：`oral-bobcat-d3g0je43i4e350ca8`（上海，PostgreSQL 模式）
 - 三端结构：
-  - React Web：项目根目录，`src/pages/HomePage.tsx` 展示后端 API 状态
+  - React Web：项目根目录，登录、注册、审批与权限页面位于 `src/pages/`，路由入口 `src/App.tsx`
   - Go 后端：`server/littlelion-api/`，Gin + Dockerfile，部署为 CloudRun 容器服务
   - 微信小程序：`miniprogram/`，通过 `wx.request` 调用同一个 Go API
 
@@ -20,18 +20,36 @@
 ### 本地开发
 
 ```bash
+# 一键启动 Go API + Web（Windows 双击 scripts/dev.cmd；加 -NoMp 不打开微信开发者工具）
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1
+
 # React
 npm run dev
 
-# Go API
+# Go API（需要数据库与鉴权配置）
+CLOUDBASE_API_KEY=<service_role api key> \
+JWT_SECRET=<随机字符串> \
+ADMIN_PASSWORD=<管理员初始密码> \
 go -C server/littlelion-api run .
 ```
 
+完整的环境准备、数据库排查、造数据与清理步骤见 `LOCAL_DEVELOPMENT.md`。
+
 前端 API 地址由 `.env.local` 的 `VITE_API_BASE_URL` 控制；小程序 API 地址由 `miniprogram/config.js` 的 `API_BASE_URL` 控制。
+
+### 账号与权限
+
+- 管理员账号在服务启动时自动创建（默认用户名 `admin`，密码取 `ADMIN_PASSWORD`；未配置时随机生成并打印在启动日志中）。
+- 家长在 Web/小程序注册后状态为待审核，管理员在「账号审核」页通过并勾选页面权限。
+- 权限校验在后端中间件执行，前端菜单/路由只做体验；权限变更约 30 秒生效，停用账号立即失效。
+- 小程序支持在「我的」中绑定微信，之后可用微信一键登录；需在后端配置 `WECHAT_APPID` 与 `WECHAT_SECRET`。
+- 需求、产品、技术文档与建库脚本见 `doc/`，变更记录见 `CHANGELIST.md`。
 
 ### 小程序说明
 
 `miniprogram/project.config.json` 已配置 AppID `wxe8394f6f336c3c45`。导入微信开发者工具前，请在微信公众平台把 Go API 域名 `littlelion-api-361682-14-1258166792.sh.run.tcloudbase.com` 加入 `request` 合法域名。当前未检测到 `wechatide`，因此未执行自动编译/预览。
+
+本地后端 + 真机调试的完整步骤见 `MINIPROGRAM_DEBUG.md`。
 
 [![Powered by CloudBase](https://7463-tcb-advanced-a656fc-1257967285.tcb.qcloud.la/mcp/powered-by-cloudbase-badge.svg)](https://github.com/TencentCloudBase/CloudBase-AI-ToolKit)  
 

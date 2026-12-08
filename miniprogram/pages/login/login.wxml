@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="hero center">
+    <view class="logo">LL</view>
+    <view class="title">LittleLionNap</view>
+    <view class="subtitle">家长辅导 · 小程序端</view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <text class="label">用户名</text>
+      <input class="input" placeholder="请输入用户名" value="{{username}}" data-field="username" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <text class="label">密码</text>
+      <input class="input" password placeholder="请输入密码" value="{{password}}" data-field="password" bindinput="onInput" />
+    </view>
+
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+
+    <button class="btn-primary" disabled="{{submitting}}" bindtap="handleLogin">
+      {{submitting ? "登录中…" : "登录"}}
+    </button>
+
+    <view class="divider">
+      <text class="muted">或</text>
+    </view>
+
+    <button class="btn-ghost" disabled="{{submitting}}" bindtap="handleWechat">微信一键登录</button>
+
+    <view class="switch center">
+      <text class="muted">还没有账号？</text>
+      <text class="link" bindtap="goRegister">申请开通</text>
+    </view>
+  </view>
+
+  <view class="footer muted center">本系统仅用于家庭作业辅导场景</view>
+</view>

@@ -1,50 +1,63 @@
-import { useEffect, useState } from "react";
-import { HashRouter as Router, Routes, Route } from "react-router-dom";
-import { checkLogin } from "./utils/cloudbase";
-import HomePage from "./pages/HomePage";
+import { HashRouter as Router, Navigate, Route, Routes } from "react-router-dom";
+import { AuthProvider } from "./auth/AuthContext";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import { RequireAuth, RequirePage } from "./components/guards";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
+import PendingPage from "./pages/PendingPage";
+import DashboardPage from "./pages/DashboardPage";
+import AdminApplicationsPage from "./pages/AdminApplicationsPage";
+import AdminUsersPage from "./pages/AdminUsersPage";
+import ForbiddenPage from "./pages/ForbiddenPage";
 
 function App() {
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const initAuth = async () => {
-      try {
-        const result = await checkLogin();
-        console.log("登录态检查完成:", result.isLoggedIn ? "已登录" : "未登录");
-      } catch (error) {
-        console.error("检查登录态失败", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    initAuth();
-  }, []);
-
-  if (loading) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-gray-50">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-500 border-t-transparent" />
-        <p className="mt-4 text-sm text-gray-500">加载中...</p>
-      </div>
-    );
-  }
-
   return (
-    <Router>
-      <div className="flex min-h-screen flex-col bg-gray-50 text-gray-900">
-        <Navbar />
-        <main className="grow">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="*" element={<HomePage />} />
-          </Routes>
-        </main>
-        <Footer />
-      </div>
-    </Router>
+    <AuthProvider>
+      <Router>
+        <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+          <Navbar />
+          <main className="grow">
+            <Routes>
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
+
+              <Route element={<RequireAuth />}>
+                <Route path="/pending" element={<PendingPage />} />
+                <Route path="/forbidden" element={<ForbiddenPage />} />
+                <Route
+                  path="/"
+                  element={
+                    <RequirePage page="web.dashboard">
+                      <DashboardPage />
+                    </RequirePage>
+                  }
+                />
+                <Route
+                  path="/admin/applications"
+                  element={
+                    <RequirePage page="web.admin.applications">
+                      <AdminApplicationsPage />
+                    </RequirePage>
+                  }
+                />
+                <Route
+                  path="/admin/users"
+                  element={
+                    <RequirePage page="web.admin.users">
+                      <AdminUsersPage />
+                    </RequirePage>
+                  }
+                />
+              </Route>
+
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+      </Router>
+    </AuthProvider>
   );
 }
 

@@ -1,0 +1,35 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="center loading">
+    <text class="muted">正在加载…</text>
+  </view>
+
+  <block wx:else>
+    <view class="title">{{account.display_name || account.username}}</view>
+    <view class="subtitle">账号 {{account.username}} · {{statusLabel}}</view>
+
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+
+    <view class="card">
+      <view class="row">
+        <text class="row-label">微信</text>
+        <text>{{wechatBound ? "已绑定" : "未绑定"}}</text>
+      </view>
+      <view class="row">
+        <text class="row-label">已授权页面</text>
+        <text>{{labels.length}} 个</text>
+      </view>
+      <view class="chips">
+        <text wx:for="{{labels}}" wx:key="*this" class="chip">{{item}}</text>
+      </view>
+
+      <button wx:if="{{!wechatBound}}" class="btn-primary" disabled="{{busy}}" bindtap="bindWechat">
+        {{busy ? "处理中…" : "绑定微信"}}
+      </button>
+      <button wx:else class="btn-ghost" disabled="{{busy}}" bindtap="unbindWechat">
+        {{busy ? "处理中…" : "解绑微信"}}
+      </button>
+    </view>
+
+    <button class="btn-ghost" bindtap="logout">退出登录</button>
+  </block>
+</view>

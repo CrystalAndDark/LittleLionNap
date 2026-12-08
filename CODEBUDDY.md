@@ -33,7 +33,7 @@ doc/
 ├── 02-web-product/           Web 端产品文档（含原型图）
 ├── 03-miniprogram-product/   小程序产品文档（含原型图）
 ├── 04-tech-design/           技术文档
-├── 05-sql-changes/           SQL 变更
+├── 05-sql-changes/           SQL 变更（含始终最新的全量建库脚本）
 └── 06-bug-records/           bug 记录
 ````
 
@@ -50,6 +50,7 @@ doc/
 | 小程序产品文档 | `doc/03-miniprogram-product/01-<需求名称>-mp.md` | when the mini program is in scope |
 | 技术文档 | `doc/04-tech-design/01-<需求名称>-tech.md` | after product docs, before code |
 | SQL 变更 | `doc/05-sql-changes/01-<需求名称>.sql` (or `.md`) | when schema/data changes; otherwise record “无 SQL 变更” |
+| 全量建库脚本 | `doc/05-sql-changes/schema.sql` | always kept, updated with every SQL change |
 | bug 记录 | `doc/06-bug-records/01-<bug 标题>.md` | for every defect found or fixed |
 
 ### Order and required content
@@ -57,14 +58,23 @@ doc/
 1. **需求文档** — background, goal, in/out scope, user stories, acceptance criteria, priority.
 2. **产品文档** (Web and mini program are separate files) — page/route list, interaction flow, states (loading / empty / error / success), copy, and **原型图 written in Markdown**: ASCII wireframe inside fenced code blocks or Mermaid diagrams. No binary/image prototypes; `.md` only.
 3. **技术文档** — affected modules, data model and APIs, permission/security, migration, risks, test and verification plan.
-4. **SQL 变更** — forward script, rollback, impact.
+4. **SQL 变更** — incremental script for this iteration, rollback, impact; and the full schema script kept in sync (see below).
 5. **bug 记录** — symptom, reproduction steps, root cause, fix, verification, regression risk.
+
+### SQL changes layout (`doc/05-sql-changes/`)
+
+- `schema.sql` — the **single** full database creation script of the project. It must always describe the complete current schema and run successfully on an empty database. Update it in the same change that alters the schema, so it never lags behind.
+- `NN-<需求名称>.sql` — one incremental file per iteration that changes schema/data, numbered with the same `NN` as the requirement. Contains only this iteration's change, plus rollback and impact notes.
+- Never create versioned copies of the full script (`schema_v2.sql`, `schema-final.sql`, dated backups); the full script is always `schema.sql`.
+- With no schema/data change, add no SQL file; record “无 SQL 变更” in the requirement/tech document and the changelist entry.
+- The incremental files and `schema.sql` must end in the same state; if they diverge, treat it as a defect and fix the full script.
 
 ### Hard rules
 
 - Requirement and product documents must exist before implementation starts; tech design must exist before non-trivial code.
 - Product documents must embed the prototype as Markdown wireframe/Mermaid — never as an image file.
 - When scope changes, update the same numbered document instead of creating parallel versions.
+- Any schema change updates `doc/05-sql-changes/schema.sql` to the full current schema; the full script is never versioned by filename.
 - Write documents in Chinese unless the user asks for another language.
 
 ### Changelist (`CHANGELIST.md`)
@@ -192,5 +202,5 @@ Pattern: `https://tcb.cloud.tencent.com/dev?envId=${envId}#/{path}` — overview
 4. UI design spec only when visual work was requested.
 5. Static + runtime verification evidence, or explicit gaps.
 6. No cloud functions for pure BaaS CRUD demos unless secrets/cron/rules-cannot-express.
-7. `doc/` documents generated with the correct number: requirement + product (with Markdown prototype) always, tech design before non-trivial code, SQL change and bug records when applicable.
+7. `doc/` documents generated with the correct number: requirement + product (with Markdown prototype) always, tech design before non-trivial code, SQL change and bug records when applicable; every schema change also updates `doc/05-sql-changes/schema.sql`.
 8. `CHANGELIST.md` has a new entry for this iteration with the correct local date/time and concrete changes.

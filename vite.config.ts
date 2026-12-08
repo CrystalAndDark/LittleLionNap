@@ -12,6 +12,10 @@ export default defineConfig({
         target: "https://oral-bobcat-d3g0je43i4e350ca8-1258166792.tcloudbaseapp.com/",
         changeOrigin: true,
       },
+      "/api": {
+        target: "http://127.0.0.1:8080",
+        changeOrigin: true,
+      },
     },
     allowedHosts: true,
   },

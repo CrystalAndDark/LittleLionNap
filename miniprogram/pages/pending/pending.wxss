@@ -1,0 +1,37 @@
+.loading {
+  padding-top: 200rpx;
+}
+
+.icon {
+  width: 96rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  margin: 0 auto 24rpx;
+  border-radius: 50%;
+  font-size: 44rpx;
+  font-weight: 600;
+}
+
+.icon-pending {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.icon-rejected {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.info {
+  margin-top: 32rpx;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  background: #f8fafc;
+  text-align: left;
+}
+
+.reason {
+  max-width: 60%;
+  text-align: right;
+  color: #b91c1c;
+}

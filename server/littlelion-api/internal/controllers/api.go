@@ -10,6 +10,7 @@ import (
 // InitApiRouters registers the API endpoints shared by web and mini program clients.
 func InitApiRouters(e *gin.Engine) {
 	e.GET("/health", Health)
+	e.GET("/api/health", Health)
 	e.GET("/api/hello", Hello)
 }
 

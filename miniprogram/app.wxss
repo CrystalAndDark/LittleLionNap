@@ -1,40 +1,135 @@
-.page {
-  min-height: 100vh;
-  padding: 48rpx 32rpx;
+page {
   background: #f8fafc;
+  color: #0f172a;
+  font-size: 28rpx;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.container {
+  padding: 40rpx 32rpx 60rpx;
   box-sizing: border-box;
 }
 
+.card {
+  background: #ffffff;
+  border: 2rpx solid #e2e8f0;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-top: 28rpx;
+}
+
 .title {
-  font-size: 44rpx;
+  font-size: 40rpx;
   font-weight: 600;
   color: #0f172a;
 }
 
 .subtitle {
-  margin-top: 16rpx;
-  font-size: 28rpx;
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.label {
+  display: block;
+  margin-bottom: 12rpx;
+  font-size: 26rpx;
   color: #475569;
 }
 
-.card {
-  margin-top: 48rpx;
-  padding: 32rpx;
-  border-radius: 20rpx;
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 22rpx 24rpx;
+  border: 2rpx solid #cbd5e1;
+  border-radius: 16rpx;
   background: #ffffff;
-  border: 2rpx solid #e2e8f0;
-}
-
-.card-title {
-  font-size: 32rpx;
-  font-weight: 600;
+  font-size: 28rpx;
   color: #0f172a;
 }
 
-.card-value {
+.field {
+  margin-top: 24rpx;
+}
+
+.btn-primary {
+  margin-top: 32rpx;
+  width: 100%;
+  padding: 24rpx 0;
+  border-radius: 16rpx;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 500;
+  text-align: center;
+}
+
+.btn-ghost {
   margin-top: 20rpx;
+  width: 100%;
+  padding: 22rpx 0;
+  border: 2rpx solid #e2e8f0;
+  border-radius: 16rpx;
+  background: #ffffff;
+  color: #475569;
   font-size: 28rpx;
+  text-align: center;
+}
+
+.link {
+  color: #2563eb;
+  font-size: 26rpx;
+}
+
+.muted {
+  color: #64748b;
+  font-size: 24rpx;
   line-height: 1.6;
+}
+
+.error {
+  margin-top: 20rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 14rpx;
+  background: #fef2f2;
+  border: 2rpx solid #fecaca;
+  color: #b91c1c;
+  font-size: 24rpx;
+}
+
+.success {
+  margin-top: 20rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 14rpx;
+  background: #ecfdf5;
+  border: 2rpx solid #a7f3d0;
+  color: #047857;
+  font-size: 24rpx;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+  font-size: 26rpx;
   color: #334155;
-  word-break: break-all;
+}
+
+.row-label {
+  color: #64748b;
+}
+
+.center {
+  text-align: center;
 }

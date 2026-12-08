@@ -1,7 +1,47 @@
-.api-status-ok {
-  color: #15803d;
+.loading {
+  padding-top: 200rpx;
 }
 
-.api-status-error {
-  color: #b91c1c;
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-top: 20rpx;
+}
+
+.profile-btn {
+  padding: 10rpx 24rpx;
+  border: 2rpx solid #e2e8f0;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  color: #475569;
+  background: #ffffff;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+
+.chip {
+  padding: 8rpx 20rpx;
+  border-radius: 12rpx;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 24rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 12rpx;
+}
+
+.todo {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #475569;
 }

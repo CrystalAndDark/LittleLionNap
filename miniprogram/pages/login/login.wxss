@@ -1,0 +1,29 @@
+.hero {
+  padding: 60rpx 0 20rpx;
+}
+
+.logo {
+  width: 96rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  margin: 0 auto 24rpx;
+  border-radius: 24rpx;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 40rpx;
+  font-weight: 700;
+  text-align: center;
+}
+
+.divider {
+  margin: 28rpx 0 8rpx;
+  text-align: center;
+}
+
+.switch {
+  margin-top: 28rpx;
+}
+
+.footer {
+  margin-top: 48rpx;
+}

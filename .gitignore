@@ -23,3 +23,7 @@ dist-ssr
 *.sw?
 .env.local
 .env.local
+
+# 本地联调脚本产物
+scripts/.logs/
+scripts/.bin/

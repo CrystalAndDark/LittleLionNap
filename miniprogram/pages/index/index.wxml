@@ -1,10 +1,40 @@
-<view class="page">
-  <view class="title">欢迎使用 LittleLionNap</view>
-  <view class="subtitle">Go 后端运行在 CloudBase 云托管</view>
-
-  <view class="card">
-    <view class="card-title">后端 API 状态</view>
-    <view class="card-value">{{apiStatus}}</view>
-    <view class="card-value">{{apiMessage}}</view>
+<view class="container">
+  <view wx:if="{{loading}}" class="center loading">
+    <text class="muted">正在加载…</text>
   </view>
+
+  <block wx:else>
+    <view class="header">
+      <view>
+        <view class="title">你好，{{account.display_name || account.username}}</view>
+        <view class="subtitle">
+          账号 {{account.username}} · {{account.role === "admin" ? "管理员" : "家长"}}
+        </view>
+      </view>
+      <view class="profile-btn" bindtap="goProfile">我的</view>
+    </view>
+
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+
+    <view class="card">
+      <view class="row">
+        <text class="row-label">已授权页面</text>
+        <text class="badge">{{pageCount}} 个</text>
+      </view>
+      <view class="chips">
+        <text wx:for="{{labels}}" wx:key="*this" class="chip">{{item}}</text>
+        <text wx:if="{{labels.length === 0}}" class="muted">暂无页面权限，请联系管理员开通。</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">功能建设中</view>
+      <view class="muted">以下模块将在后续迭代接入当前账号与权限体系：</view>
+      <view class="todo">· 题库与布置练习</view>
+      <view class="todo">· 错题本与复习提醒</view>
+      <view class="todo">· 学习报告</view>
+    </view>
+
+    <button class="btn-ghost" bindtap="goProfile">账号与微信绑定</button>
+  </block>
 </view>

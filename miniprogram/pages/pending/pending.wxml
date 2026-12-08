@@ -1,0 +1,45 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="center loading">
+    <text class="muted">正在加载账号状态…</text>
+  </view>
+
+  <block wx:else>
+    <view class="card center">
+      <view class="icon {{rejected ? 'icon-rejected' : 'icon-pending'}}">{{rejected ? "!" : "…"}}</view>
+      <view class="title">{{rejected ? "申请未通过" : "申请审核中"}}</view>
+      <view class="subtitle">
+        {{rejected ? "本次申请未通过，可修改信息后重新提交。" : "管理员审核通过后即可使用，通常 1 天内完成。"}}
+      </view>
+
+      <view class="info">
+        <view class="row">
+          <text class="row-label">登录账号</text>
+          <text>{{account.username}}</text>
+        </view>
+        <view class="row">
+          <text class="row-label">孩子</text>
+          <text>{{application.child_name || "—"}}{{application.child_grade ? " · " + application.child_grade : ""}}</text>
+        </view>
+        <view class="row">
+          <text class="row-label">申请时间</text>
+          <text>{{appliedAt}}</text>
+        </view>
+        <view wx:if="{{rejected && application.review_note}}" class="row">
+          <text class="row-label">拒绝理由</text>
+          <text class="reason">{{application.review_note}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+
+    <block wx:if="{{rejected}}">
+      <button class="btn-primary" bindtap="reapply">重新申请</button>
+    </block>
+    <block wx:else>
+      <button class="btn-primary" bindtap="refresh">刷新状态</button>
+    </block>
+
+    <button class="btn-ghost" bindtap="logout">退出登录</button>
+  </block>
+</view>
